@@ -1,5 +1,10 @@
-const BASE_URL =
-  import.meta.env.VITE_API_URL?.trim() || "http://localhost:5000/api";
+const RAW_API_URL =
+  import.meta.env.VITE_API_URL?.trim() ||
+  "https://codeatlas-backend-xj7n.onrender.com/api";
+
+const BASE_URL = RAW_API_URL.replace(/\/+$/, "").endsWith("/api")
+  ? RAW_API_URL.replace(/\/+$/, "")
+  : `${RAW_API_URL.replace(/\/+$/, "")}/api`;
 
 async function parseJsonSafe(res) {
   const text = await res.text();
